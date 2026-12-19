@@ -82,15 +82,23 @@
   @media (min-width:641px){#c1 .frame img,#c2 .frame img{object-position:50% 50%!important}}
   #c2 .frame img{object-position:50% 100%}
   @media (min-width:641px){#c2 .frame{height:min(92svh,56.25vw)}}
-  #c3.shot .frame,html.st #c3.shot .frame{height:42vw!important}
-  #c3 .tri{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px;background:var(--bg,#1b212c)}
-  #c3 .t{position:relative;overflow:hidden}
-  #c3 .frame .t img{transform:none!important}
-  #c3 .frame .t3 img{object-position:54% 50%}
-  #c3 .frame .t1 img{object-position:36% 50%}
-  #c3 .frame .t4 img{object-position:37% 50%}
-  @media (max-width:640px){#c3 .tri{gap:3px}#c3.shot .frame,html.st #c3.shot .frame{height:46vw!important}}
-  @media (min-width:641px){#c3 .frame{height:min(86svh,60vw)}}
+  /* idea three: one long blended journey that travels sideways with the scroll, the plane flying its route above (Callie, 18 Dec) */
+  #c3{--jh:min(42vw,74svh);--jt:min(9vw,12svh);overflow:visible}
+  #c3 .jpin{position:relative;z-index:40;overflow:hidden}
+  #c3 .jroute{display:none;position:relative;height:var(--jt)}
+  #c3 .jroute svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  #c3 .jplane{position:absolute;left:0;top:0;width:clamp(44px,5vw,78px);height:auto;max-width:none;will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+  #c3 .jview{overflow-x:auto;overflow-y:hidden}
+  #c3 .jtrack{display:flex;width:max-content;height:var(--jh);will-change:transform}
+  #c3 .jtrack img{display:block;flex:none;position:relative;height:100%;width:calc(var(--jh)*1.5);max-width:none;object-fit:cover;--f:20%}
+  #c3 .jtrack img+img{margin-left:calc(var(--jh)*-1.5*var(--o));-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.07) calc(var(--f)*.18),rgba(0,0,0,.28) calc(var(--f)*.36),rgba(0,0,0,.72) calc(var(--f)*.64),rgba(0,0,0,.93) calc(var(--f)*.82),#000 var(--f));mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.07) calc(var(--f)*.18),rgba(0,0,0,.28) calc(var(--f)*.36),rgba(0,0,0,.72) calc(var(--f)*.64),rgba(0,0,0,.93) calc(var(--f)*.82),#000 var(--f))}
+  #c3 .jtrack .j2{--o:.12;--f:12%}#c3 .jtrack .j3{--o:.2;--f:20%}#c3 .jtrack .j4{--o:.15;--f:15%}
+  #c3.jgo .jroute{display:block}
+  #c3.jgo .jview{overflow:hidden}
+  #c3.jgo .jscene{height:calc(var(--jh) + var(--jt) + 190svh)}
+  #c3.jgo .jpin{position:sticky;top:calc((100svh - var(--jh) - var(--jt))/2)}
+  #llayer{transition:opacity .35s}html.j3 #llayer{opacity:0}
+  @media (max-width:640px){#c3{--jh:min(112vw,66svh);--jt:min(18vw,11svh)}}
 
   /* 01 hero: full screen, their line in the sky */
   #hero{padding:0;align-items:stretch;background:var(--ink)}
@@ -395,7 +403,10 @@
     <h2 class="r d1">5 countries. <span class="it">5 skydives.</span></h2>
     <p class="line r d2">Taking my followers along for a dream challenge: five skydives in five countries, with Turkish Airlines flying me to every one. It's as much about the journey as the destination: stepping out of my comfort zone on every jump, and back into it on every flight.</p>
   </div>
-  <div class="frame"><div class="tri"><div class="t t3"><img src="img/c3-3.jpg?v=2" alt="Callie coming down the stairs of a Turkish Airlines plane with her parachute on and a passport in her hand" loading="lazy"></div><div class="t t1"><img src="img/c3-1.jpg?v=1" alt="Callie in freefall holding up five boarding passes" loading="lazy"></div><div class="t t4"><img src="img/c3-4.jpg?v=1" alt="Callie in the door of a jump plane holding a passport full of stamps" loading="lazy"></div></div><div class="cover"></div></div>
+  <div class="jscene"><div class="jpin">
+    <div class="jroute" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><defs><clipPath id="jclip"><rect id="jrect" x="0" y="-50" width="0" height="200"/></clipPath></defs><path d="M0 78 Q500 8 1000 78" fill="none" stroke="#e81932" stroke-width="2.5" stroke-dasharray="9 8" vector-effect="non-scaling-stroke" clip-path="url(#jclip)"/></svg><img class="jplane" src="img/icon.png?v=1" alt=""></div>
+    <div class="jview"><div class="jtrack"><img class="j1" src="img/c3-3.jpg?v=2" alt="Callie coming down the stairs of a Turkish Airlines plane with her parachute on and a passport in her hand"><img class="j2" src="img/c3-4.jpg?v=1" alt="Callie in the door of a jump plane holding a passport full of stamps"><img class="j3" src="img/c3-6.jpg?v=1" alt="Callie walking back to a Turkish Airlines plane with her parachute on"><img class="j4" src="img/c3-5.jpg?v=1" alt="Callie in freefall at sunset holding up five boarding passes"></div></div>
+  </div></div>
 </section>
 
 <!-- 08 rates -->
@@ -468,6 +479,24 @@
   function sweep(){var vh=innerHeight;slides.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<vh*.72&&r.bottom>vh*.28)show(s)})}
   addEventListener('scroll',sweep,{passive:true});addEventListener('resize',sweep);addEventListener('hashchange',function(){setTimeout(sweep,80)});
   setTimeout(sweep,60);
+
+  /* idea three: the scroll moves the long picture sideways while the plane flies its route */
+  (function(){
+    var sec=$('#c3'),scene=$('#c3 .jscene'),pin=$('#c3 .jpin'),view=$('#c3 .jview'),track=$('#c3 .jtrack'),route=$('#c3 .jroute'),plane=$('#c3 .jplane'),rect=$('#jrect');
+    if(st||!scene||matchMedia('(prefers-reduced-motion:reduce)').matches||!CSS.supports('height','1svh'))return;
+    sec.classList.add('jgo');
+    var cur=-1,run=false;
+    function goal(){var r=scene.getBoundingClientRect(),top=parseFloat(getComputedStyle(pin).top)||0,d=r.height-pin.offsetHeight;return Math.max(0,Math.min(1,(top-r.top+innerHeight*.12)/(d*.94+innerHeight*.12)))}
+    function paint(p){
+      track.style.transform='translate3d('+(-(track.offsetWidth-view.clientWidth)*p).toFixed(1)+'px,0,0)';
+      var W=route.clientWidth,h=route.clientHeight,t=.05+.9*p,y=(78*(1-t)*(1-t)+16*t*(1-t)+78*t*t)/100*h,dy=(-140+280*t)/100*h;
+      rect.setAttribute('width',(t*1000).toFixed(1));
+      plane.style.transform='translate('+(t*W).toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-50%) rotate('+(Math.atan2(dy,W)*57.3).toFixed(2)+'deg)';
+    }
+    function step(){var g=goal();if(cur<0)cur=g;cur+=(g-cur)*.2;if(Math.abs(g-cur)<.0006)cur=g;paint(cur);if(cur!==g)requestAnimationFrame(step);else run=false}
+    function kick(){var r=scene.getBoundingClientRect();document.documentElement.classList.toggle('j3',r.top<innerHeight&&r.bottom>0);if(!run){run=true;requestAnimationFrame(step)}}
+    addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);addEventListener('load',kick);kick();
+  })();
 
   /* the whole deck runs from 0% to 100% */
   var pctv=$('#pctv'),barEl=$('.bar'),closeS=$('#close'),last=-1,topText=$$('.eyebrow,h1,h2,.line,.stats,.tag,.sign,.ph');
@@ -569,7 +598,6 @@
     var enter=function(id){return {trigger:id,start:'top 82%',end:'top 20%',scrub:.6}};
     gsap.to('#c1 .cover',{yPercent:-100,ease:'none',scrollTrigger:enter('#c1')});
     gsap.to('#c2 .cover',{xPercent:100,ease:'none',scrollTrigger:enter('#c2')});
-    gsap.to('#c3 .cover',{yPercent:100,ease:'none',scrollTrigger:enter('#c3')});
     $$('.shot .frame img').forEach(function(img){
       gsap.fromTo(img,{scale:1.06},{scale:1,ease:'none',scrollTrigger:{trigger:img.closest('.slide'),start:'top bottom',end:'bottom top',scrub:true}});
     });
